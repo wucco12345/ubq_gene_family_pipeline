@@ -1,0 +1,37 @@
+family: NAC
+
+pfam:
+  domain_re: 'PF02365'
+  ie_col: 9
+  protein_col: 3
+  ali_from_col: 12
+  ali_to_col: 13
+
+length:
+  high_min: 180
+  high_max: 450
+  rescue_min: 140
+  rescue_max: 600
+
+blast:
+  task: blastp-fast
+  evalue: 1e-10
+
+domain:
+  strict_max_start: 80
+  strict_max_end: 200
+  strict_min_span: 100
+
+  relaxed_max_start: 150
+  relaxed_max_end: 250
+  relaxed_min_span: 80
+
+  max_hit_n: 1
+  allow_relaxed_hit_n: 1
+
+rules:
+  keep_top1_re: '(NAC domain-containing protein|NAC domain containing protein|NAC transcription factor|NAM transcription factor|[Nn]o apical meristem|\bANAC[0-9]+\b|\bNAC0*[0-9]{1,3}\b|\bONAC0*[0-9]{1,3}\b|\bNAM-?[12]\b)'
+
+  rescue_top1_re: '(SOG1|SUPPRESSOR OF GAMMA RESPONSE 1|JUNGBRUNNEN|JUB1|FEZ|BEARSKIN|BRN2|NTL|NTM1-like|JA2|NAP2|ATAF|CUP-SHAPED COTYLEDON|CUC[123]?|\bNAC0*17\b|\bNAC0*54\b|\bNAC0*75\b|\bNAC0*78\b)'
+
+  remove_top1_re: '(transpos|retrotranspos|helicase|kinase|ATPase|ribosomal|tubulin|actin|myosin|ABC transporter|PDR|disease resistance|LRR|NB-ARC|F-box|WRKY|bZIP|MYB|bHLH|MADS|homeobox|zinc finger protein(?!.*NAC))'

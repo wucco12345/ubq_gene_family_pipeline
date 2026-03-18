@@ -1,0 +1,31 @@
+family: MYB
+
+pfam:
+  pf_re: '^PF00249([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+  ali_from_col: 12
+  ali_to_col: 13
+
+length:
+  high_min: 250
+  high_max: 450
+  rescue_min: 200
+  rescue_max: 600
+
+blast:
+  task: blastp
+  evalue: 1e-10
+
+motif:
+  min_repeat_len: 40
+  max_repeat_gap: 25
+  r2_min_w_count: 2
+  r3_min_w_count: 1
+
+rules:
+  keep_top1_re: '(Transcription factor MYB[0-9A-Z-]*|MYB transcription factor|Probable transcription factor MYB[0-9A-Z-]*)'
+
+  rescue_top1_re: '(Transcription factor MYB(21|24|30|44|52|59|73|77|93|98|101|119|124)\b|MYB-related protein Hv33\b|MYB-related protein Hv1\b|MYB-related protein Zm1\b|MYB-related protein Zm38\b)'
+
+  hard_remove_top1_re: '(MYB3R|CDC5|CDC5L|DIVARICATA|LAF1|RAX[0-9]*|GAMYB|JAMYB|ODO1|EOBI|EOBII|MYBAS|MYB-related protein|Anthocyanin regulatory C1 protein|Protein rough sheath 2|rough sheath 2 homolog|RS2|CSA\b|Transcription factor Y1\b|MYBY1|SRM1|Transcription repressor MYB5|MYB5\b|CCA1|LHY|RVE|REVEILLE|PSEUDO-RESPONSE REGULATOR|PRR|G2-like|Golden2-like|ARR-B|response regulator|TCP|WRKY|bZIP|bHLH|NAC|MADS|homeobox|zinc finger|AP2|ERF|heat shock factor|HSF|C2H2|trihelix|Nuclear receptor corepressor|NCOR1|ABC transporter|ABCF|Omega-amidase|NLP3)'

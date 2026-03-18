@@ -1,0 +1,31 @@
+family: PRR
+
+pfam:
+  pf00072_re: '^PF00072([.][0-9]+)?$'
+  pf06203_re: '^PF06203([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+  ali_from_col: 12
+  ali_to_col: 13
+
+length:
+  high_min: 500
+  high_max: 850
+  rescue_min: 350
+  rescue_max: 1000
+
+structure:
+  cct_tail_max: 120
+  rr_max_start: 120
+  allow_single_domain_ambiguous: 1
+
+blast:
+  task: blastp-fast
+  evalue: 1e-10
+
+rules:
+  keep_top1_re: '(pseudo-response regulator|pseudo response regulator|two-component response regulator-like prr|two-component response regulator-like aprr|\bprr1\b|\bprr3\b|\bprr5\b|\bprr7\b|\bprr9\b|\bprr37\b|\bprr73\b|\bprr95\b|\baprr1\b|\baprr3\b|\baprr5\b|\baprr7\b|\baprr9\b|\btoc1\b)'
+
+  rescue_top1_re: '(pseudo-response regulator-like|pseudo response regulator-like|cct motif family protein.*prr|response regulator-like.*cct|prr-like|aprr-like|timing of cab expression 1|toc1-like)'
+
+  remove_top1_re: '(histidine kinase|ethylene receptor|response regulator(?!.*prr)(?!.*pseudo-response)(?!.*pseudo response)|arabidopsis response regulator|type-a response regulator|type-b response regulator|\barr[0-9a-z-]*\b|constans|co-like|constans-like|cct motif family protein|cmf\b|gata transcription factor|wd40|phytochrome|bacterial|two-component system|histidine-containing phosphotransfer|hpp|nb-arc|lrr|receptor-like kinase)'

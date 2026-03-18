@@ -1,0 +1,30 @@
+family: EF1A
+
+pfam:
+  pf_re: '^PF00009([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+
+length:
+  high_min: 420
+  high_max: 500
+  rescue_min: 400
+  rescue_max: 520
+
+blast:
+  task: blastp
+  evalue: 1e-10
+
+interpro:
+  enabled: true
+  applications: "Pfam,SMART,CDD,ProSiteProfiles,ProSitePatterns,SUPERFAMILY,PANTHER,Gene3D,FunFam"
+  cpu: 8
+
+rules:
+  keep_top1_re: '(elongation factor 1-alpha|eEF1A)'
+
+  remove_top1_re: '(EF-Tu|elongation factor Tu|TUFM|elongation factor 2|ras-related protein|\bRab[0-9A-Z-]*\b|\bRAB[0-9A-Z-]*\b|gtp-binding protein|gpn-loop gtpase|translation initiation factor|initiation factor|elongation factor g|\bHBS1\b|HBS1-like|release factor|signal recognition particle receptor|fzo-like|ribosome assembly|ubiquitin-activating enzyme|Der OS=|TypA-like|GUF1 homolog|ADP-ribosylation factor-like|Ras-related protein|RABH1B|RABE1A|RABE1C|RABC2A|RIC1|QQT2|ARL8A|ARL8B|U5 small nuclear ribonucleoprotein|CLO|BipA|large ribosomal subunit assembly factor|aconitate hydratase)'
+
+quality:
+  min_pident: 40
+  min_qcov: 0.60

@@ -1,0 +1,28 @@
+family: bZIP
+
+pfam:
+  pf00170_re: '^PF00170([.][0-9]+)?$'
+  pf07716_re: '^PF07716([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+  ali_from_col: 12
+  ali_to_col: 13
+
+length:
+  high_min: 120
+  high_max: 700
+  rescue_min: 80
+  rescue_max: 900
+
+blast:
+  evalue: 1e-10
+  task: blastp
+
+motif:
+  flank_left: 15
+  flank_right: 25
+
+rules:
+  keep_top1_re: '(bzip|basic leucine zipper|basic-leucine zipper|g-box-binding factor|g-box binding factor|hy5|hyh|protein fd|fdp|abi5|abf[0-9A-Z.-]*|dpbf[0-9A-Z.-]*|tga[0-9A-Z.-]*|gbf[0-9A-Z.-]*|obf[0-9A-Z.-]*|embp|hbp|rf2[a-z0-9.-]*|risbz[0-9A-Z.-]*|vip1|posf21|tgal[0-9A-Z.-]*|lg2|cprf|trab1)'
+  remove_top1_re: '(dead-box|rna helicase|helicase|calcium-transporting atpase|vacuolar protein sorting|vps45|pleiotropic drug resistance|pdr[0-9A-Z.-]*|abc transporter|multidrug resistance|taf-1|taf1|ribosomal|structural protein|metabolic enzyme)'
+  non_highconf_top1_re: '(fragment|partial)'

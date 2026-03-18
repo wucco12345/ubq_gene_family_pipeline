@@ -1,0 +1,39 @@
+family: MYB_like_circadian_core
+
+pfam:
+  pf_re: '^PF00249([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+  ali_from_col: 12
+  ali_to_col: 13
+
+seeds:
+  fasta: inputs/MYB_like_circadian_At_seeds.fa
+  core_re: '(CCA1|LHY|RVE[1-8]|REVEILLE|PCL1|LCL)'
+
+blast:
+  evalue: 1e-10
+  identity_min: 30
+  coverage_min: 0.50
+
+length:
+  high_min: 180
+  high_max: 800
+  rescue_min: 120
+  rescue_max: 1000
+
+subgroups:
+  lhy_like_re: '(CCA1|LHY)'
+  rve_like_re: '(RVE[1-8]|REVEILLE|PCL1|LCL)'
+
+  lhy_high_min: 550
+  lhy_high_max: 900
+
+  rve_high_min: 200
+  rve_high_max: 550
+
+rules:
+  keep_top1_re: '(CCA1|LHY|RVE[1-8]|REVEILLE|PCL1|LCL)'
+  rescue_top1_re: ''
+  remove_top1_re: '(MYB3R|DIVARICATA|DIV\b|RADIALIS|RADL|KANADI|KAN[234]?\b|PHR[123]?\b|PHL[0-9A-Z-]*|MYBS[123]?\b|MOF1|EFM|SRM1|GLK[12]?\b|SWI3|ALY[13]?\b|TKI1|NCOR1|TADA2|SMH[236]?\b|MYBC1|MYB1\b|MYB21\b|MYB27\b|MYB30\b|MYB36\b|MYB58\b|MYB59\b|MYB61\b|MYB86\b|MYB88\b|MYB93\b|MYB124\b|GAMYB|ARR[0-9A-Z-]*|ORR[0-9A-Z-]*|two-component response regulator)'
+

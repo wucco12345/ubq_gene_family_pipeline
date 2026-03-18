@@ -1,0 +1,28 @@
+family: ACT
+
+pfam:
+  pf_re: '^PF00022([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+
+length:
+  high_min: 300
+  high_max: 450
+  rescue_min: 250
+  rescue_max: 500
+
+blast:
+  task: blastp
+  evalue: 1e-10
+
+interpro:
+  enabled: true
+  applications: "Pfam,SMART,CDD,ProSiteProfiles"
+  cpu: 8
+
+rules:
+  keep_top1_re: '(^|[^A-Za-z])(actin|actin-[0-9]+)([^A-Za-z]|$)|actin 1|actin 2|actin 3|actin-1|actin-2|actin-3'
+  remove_top1_re: 'actin-related|arp[0-9]|arp2|arp3|arp4|arp5|arp6|arp7|arp8|arp9|hbp|bzip|transcription factor|capping protein|gelsolin|cofilin'
+  interpro_support_re: '(^|[^A-Za-z])actin([^A-Za-z]|$)|cytoskeletal actin|actin family'
+  interpro_conflict_re: 'actin-related|arp[0-9]|gelsolin|cofilin|capping protein|transcription factor|hbp'
+  require_interpro_for_high_conf: false

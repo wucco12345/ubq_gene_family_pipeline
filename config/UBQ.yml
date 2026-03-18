@@ -1,0 +1,28 @@
+family: UBQ
+
+pfam:
+  pf_re: '^PF00240([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+  ali_from_col: 12
+  ali_to_col: 13
+
+blast:
+  task: blastp
+  task_short: blastp-short
+  evalue: 1e-10
+
+interpro:
+  enabled: true
+  applications: "Pfam,SMART,CDD,ProSiteProfiles,ProSitePatterns,SUPERFAMILY,PANTHER,Gene3D,FunFam"
+  cpu: 8
+
+rules:
+  pos_re: '(polyubiquitin|ubiquitin-b|\\bubiquitin\\b)'
+  neg_re: '(RUB1|RUB2|NEDD8|SUMO|ubiquitin-like domain-containing|phosphatidylinositol 4-kinase|PI4K|ribosomal protein|ribosomal)'
+
+top5_consensus:
+  keep_min_pos_hits: 3
+  rescue_min_pos_hits: 4
+  hard_neg_min_hits: 2
+

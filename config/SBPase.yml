@@ -1,0 +1,22 @@
+family: SBPase
+
+pfam:
+  pf00316_re: '^PF00316([.][0-9]+)?$'
+  pf18913_re: '^PF18913([.][0-9]+)?$'
+  ie_col: 9
+  protein_col: 3
+
+length:
+  high_min: 315
+  high_max: 500
+  rescue_min: 280
+  rescue_max: 550
+
+blast:
+  task: blastp
+  evalue: 1e-10
+
+rules:
+  keep_top1_re: '(sedoheptulose-1,7-bisphosphatase|sedoheptulose 1,7-bisphosphatase|\bSBPase\b)'
+  rescue_top1_re: '(bisphosphatase.*chloroplastic|chloroplastic.*bisphosphatase|calvin cycle bisphosphatase)'
+  remove_top1_re: '(fructose-1,6-bisphosphatase|fructose 1,6-bisphosphatase|\bFBPase\b|cytosolic fructose-1,6-bisphosphatase|chloroplastic fructose-1,6-bisphosphatase|fbp\b)'

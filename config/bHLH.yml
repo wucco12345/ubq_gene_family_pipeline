@@ -1,0 +1,33 @@
+family: bHLH
+
+pfam:
+  pf_acc: "PF00010"
+  evalue_max: 1e-5
+  protein_col: 3
+  acc_col: 2
+  ali_from_col: 12
+  ali_to_col: 13
+  ie_col: 9
+
+interpro:
+  enabled: true
+  applications: "Pfam,SMART,CDD,ProSiteProfiles"
+  cpu: 8
+
+thresholds:
+  extreme_min_dom_span: 30
+  extreme_min_prot_len: 90
+
+  amb_min_dom_span: 40
+  amb_min_rk: 4
+  amb_min_hydro_ratio: 0.30
+
+  high_min_dom_span: 45
+  high_min_rk: 5
+  high_min_prot_len: 100
+  high_max_prot_len: 900
+  high_min_hydro_ratio: 0.34
+
+rules:
+  require_interpro_for_high_conf: true
+  allow_rescue_without_interpro: false
